@@ -20,80 +20,45 @@
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
-        
         header { background: #1e293b; color: white; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         header h1 { margin: 0; font-size: 1.2rem; }
-
         .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-        
         .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .card h2 { margin-top: 0; font-size: 1.05rem; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-
-        input, select, textarea, button {
-            width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px;
-            border: 1px solid #cbd5e1; font-size: 1rem;
-        }
+        input, select, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 1rem; }
         button { background: var(--primary); color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 12px; }
         button:active { opacity: 0.85; }
         button.btn-small { width: auto; padding: 6px 12px; font-size: 0.85rem; margin-top: 0; }
         button.btn-done { background: #16a34a; }
         button.btn-del { background: #ef4444; }
-
-        /* Navegação inferior */
-        nav {
-            position: fixed; bottom: 0; left: 0; right: 0; background: white;
-            display: flex; border-top: 1px solid #e2e8f0; z-index: 10;
-        }
-        nav button {
-            flex: 1; background: none; color: var(--muted); margin: 0; border-radius: 0;
-            padding: 12px 4px; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; gap: 4px;
-        }
+        nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid #e2e8f0; z-index: 10; }
+        nav button { flex: 1; background: none; color: var(--muted); margin: 0; border-radius: 0; padding: 12px 4px; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         nav button.active { color: var(--primary); border-top: 3px solid var(--primary); }
-
         .section { display: none; }
         .section.active { display: block; }
-
-        /* Cartões de Tarefas */
-        .task-item {
-            border-left: 5px solid #ccc; padding: 12px; background: #f8fafc;
-            border-radius: 8px; margin-bottom: 10px; position: relative;
-        }
+        .task-item { border-left: 5px solid #ccc; padding: 12px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px; position: relative; }
         .urg-baixa { border-left-color: var(--low); }
         .urg-media { border-left-color: var(--med); }
         .urg-alta { border-left-color: var(--high); }
-
-        .badge {
-            display: inline-block; padding: 2px 8px; border-radius: 12px;
-            font-size: 0.75rem; font-weight: bold; color: white; margin-bottom: 6px;
-        }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; color: white; margin-bottom: 6px; }
         .bg-baixa { background: var(--low); }
         .bg-media { background: var(--med); }
         .bg-alta { background: var(--high); }
-
         .task-header { display: flex; justify-content: space-between; align-items: center; }
         .machine-name { font-weight: bold; font-size: 1rem; color: #1e293b; }
         .task-desc { margin: 6px 0; color: #334155; font-size: 0.95rem; }
         .task-meta { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-
         .machine-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
         .empty-msg { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
     </style>
 </head>
 <body>
-
-<header>
-    <h1>🔧 Manutenção Industrial</h1>
-</header>
-
+<header><h1>🔧 Manutenção Industrial</h1></header>
 <div class="container">
-
-    <!-- SECÇÃO 1: PENDENTES E NOVO REGISTO -->
     <div id="sec-pendentes" class="section active">
         <div class="card">
             <h2>➕ Registar Trabalho a Realizar</h2>
-            <select id="sel-maquina">
-                <option value="">-- Selecione a Máquina --</option>
-            </select>
+            <select id="sel-maquina"><option value="">-- Selecione a Máquina --</option></select>
             <textarea id="txt-descricao" rows="2" placeholder="Descreva a avaria ou manutenção..."></textarea>
             <select id="sel-urgencia">
                 <option value="baixa">🟢 Urgência Baixa</option>
@@ -102,14 +67,11 @@
             </select>
             <button onclick="adicionarTarefa()">Adicionar Reparação</button>
         </div>
-
         <div class="card">
             <h2>⏳ Reparações a Efetuar (<span id="count-pendentes">0</span>)</h2>
             <div id="lista-pendentes"></div>
         </div>
     </div>
-
-    <!-- SECÇÃO 2: GRÁFICO -->
     <div id="sec-grafico" class="section">
         <div class="card">
             <h2>📊 Reparações Pendentes por Máquina</h2>
@@ -117,47 +79,36 @@
             <p id="msg-sem-dados-grafico" class="empty-msg" style="display:none;">Sem reparações pendentes para mostrar no gráfico.</p>
         </div>
     </div>
-
-    <!-- SECÇÃO 3: EFETUADAS -->
     <div id="sec-efetuadas" class="section">
         <div class="card">
             <h2>✅ Reparações Efetuadas (<span id="count-efetuadas">0</span>)</h2>
             <div id="lista-efetuadas"></div>
         </div>
     </div>
-
-    <!-- SECÇÃO 4: MÁQUINAS -->
     <div id="sec-maquinas" class="section">
         <div class="card">
             <h2>⚙️ Criar Nova Máquina</h2>
             <input type="text" id="txt-nova-maquina" placeholder="Ex: Torno CNC 01, Prensa B...">
             <button onclick="adicionarMaquina()">Guardar Máquina</button>
         </div>
-
         <div class="card">
             <h2>🏭 Máquinas Registadas</h2>
             <div id="lista-maquinas"></div>
         </div>
-
         <div class="card">
             <h2>💾 Cópia de Segurança</h2>
             <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">Os dados ficam guardados neste telemóvel. Exporte um ficheiro de segurança regularmente.</p>
             <button onclick="exportarDados()" style="background:#475569;">Descarregar Backup (JSON)</button>
         </div>
     </div>
-
 </div>
-
-<!-- MENU INFERIOR -->
 <nav>
     <button class="active" onclick="mudarAba('pendentes', this)">📋<span>Pendentes</span></button>
     <button onclick="mudarAba('grafico', this)">📊<span>Gráfico</span></button>
     <button onclick="mudarAba('efetuadas', this)">✅<span>Efetuadas</span></button>
     <button onclick="mudarAba('maquinas', this)">⚙️<span>Máquinas</span></button>
 </nav>
-
 <script>
-    // Dados guardados no telemóvel (LocalStorage)
     let maquinas = JSON.parse(localStorage.getItem('manut_maquinas')) || [];
     let tarefas = JSON.parse(localStorage.getItem('manut_tarefas')) || [];
     let chartInstance = null;
@@ -176,13 +127,11 @@
         if (aba === 'grafico') renderizarGrafico();
     }
 
-    // Gestão de Máquinas
     function adicionarMaquina() {
         const input = document.getElementById('txt-nova-maquina');
         const nome = input.value.trim();
         if (!nome) return alert('Escreva o nome da máquina.');
         if (maquinas.includes(nome)) return alert('Essa máquina já existe.');
-
         maquinas.push(nome);
         input.value = '';
         guardarDados();
@@ -194,25 +143,21 @@
         guardarDados();
     }
 
-    // Gestão de Tarefas
     function adicionarTarefa() {
         const maquina = document.getElementById('sel-maquina').value;
         const descricao = document.getElementById('txt-descricao').value.trim();
         const urgencia = document.getElementById('sel-urgencia').value;
-
         if (!maquina) return alert('Selecione uma máquina (crie uma primeiro na aba Máquinas).');
         if (!descricao) return alert('Descreva o trabalho a realizar.');
-
         tarefas.unshift({
             id: Date.now(),
-            maquina,
-            descricao,
-            urgencia,
+            maquina: maquina,
+            descricao: descricao,
+            urgencia: urgencia,
             estado: 'pendente',
             dataCriacao: new Date().toLocaleDateString('pt-PT'),
             dataConclusao: null
         });
-
         document.getElementById('txt-descricao').value = '';
         guardarDados();
     }
@@ -232,12 +177,118 @@
         guardarDados();
     }
 
-    // Atualizar Ecrãs
     function atualizarInterface() {
-        // Select de máquinas
         const select = document.getElementById('sel-maquina');
         const valorAtual = select.value;
         select.innerHTML = '<option value="">-- Selecione a Máquina --</option>';
         maquinas.forEach(m => {
-            select.innerHTML += `<option value="${m}">${m}</option>`;
+            select.innerHTML += '<option value="' + m + '">' + m + '</option>';
         });
+        if (maquinas.includes(valorAtual)) select.value = valorAtual;
+
+        const divMaquinas = document.getElementById('lista-maquinas');
+        if (maquinas.length === 0) {
+            divMaquinas.innerHTML = '<p class="empty-msg">Nenhuma máquina criada ainda.</p>';
+        } else {
+            divMaquinas.innerHTML = maquinas.map((m, idx) =>
+                '<div class="machine-item"><span><strong>' + m + '</strong></span>' +
+                '<button class="btn-small btn-del" onclick="removerMaquina(' + idx + ')">Apagar</button></div>'
+            ).join('');
+        }
+
+        const pesoUrgencia = { alta: 1, media: 2, baixa: 3 };
+        const pendentes = tarefas
+            .filter(t => t.estado === 'pendente')
+            .sort((a, b) => pesoUrgencia[a.urgencia] - pesoUrgencia[b.urgencia]);
+
+        const efetuadas = tarefas.filter(t => t.estado === 'efetuada');
+
+        document.getElementById('count-pendentes').innerText = pendentes.length;
+        document.getElementById('count-efetuadas').innerText = efetuadas.length;
+
+        const divPendentes = document.getElementById('lista-pendentes');
+        if (pendentes.length === 0) {
+            divPendentes.innerHTML = '<p class="empty-msg">Tudo em dia! Sem reparações pendentes.</p>';
+        } else {
+            divPendentes.innerHTML = pendentes.map(t =>
+                '<div class="task-item urg-' + t.urgencia + '">' +
+                '<div class="task-header"><span class="machine-name">' + t.maquina + '</span>' +
+                '<span class="badge bg-' + t.urgencia + '">' + t.urgencia.toUpperCase() + '</span></div>' +
+                '<div class="task-desc">' + t.descricao + '</div>' +
+                '<div class="task-meta"><span>Registado: ' + t.dataCriacao + '</span>' +
+                '<button class="btn-small btn-done" onclick="concluirTarefa(' + t.id + ')">✓ Concluir</button></div></div>'
+            ).join('');
+        }
+
+        const divEfetuadas = document.getElementById('lista-efetuadas');
+        if (efetuadas.length === 0) {
+            divEfetuadas.innerHTML = '<p class="empty-msg">Ainda não existem reparações concluídas.</p>';
+        } else {
+            divEfetuadas.innerHTML = efetuadas.map(t =>
+                '<div class="task-item" style="border-left-color: #94a3b8; opacity: 0.85;">' +
+                '<div class="task-header"><span class="machine-name">' + t.maquina + '</span>' +
+                '<span style="font-size:0.75rem; color:#16a34a; font-weight:bold;">✔ CONCLUÍDA</span></div>' +
+                '<div class="task-desc">' + t.descricao + '</div>' +
+                '<div class="task-meta"><span>Concluída em: ' + t.dataConclusao + '</span>' +
+                '<button class="btn-small btn-del" onclick="apagarTarefa(' + t.id + ')">Eliminar</button></div></div>'
+            ).join('');
+        }
+    }
+
+    function renderizarGrafico() {
+        const ctx = document.getElementById('graficoMaquinas').getContext('2d');
+        const pendentes = tarefas.filter(t => t.estado === 'pendente');
+        const msg = document.getElementById('msg-sem-dados-grafico');
+
+        if (chartInstance) chartInstance.destroy();
+
+        if (pendentes.length === 0) {
+            msg.style.display = 'block';
+            return;
+        }
+        msg.style.display = 'none';
+
+        const contagem = {};
+        maquinas.forEach(m => contagem[m] = 0);
+        pendentes.forEach(t => {
+            contagem[t.maquina] = (contagem[t.maquina] || 0) + 1;
+        });
+
+        const labels = Object.keys(contagem).filter(m => contagem[m] > 0);
+        const valores = labels.map(m => contagem[m]);
+
+        chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Reparações a Efetuar',
+                    data: valores,
+                    backgroundColor: '#2563eb',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+    }
+
+    function exportarDados() {
+        const dados = { maquinas, tarefas };
+        const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup-manutencao-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+    }
+
+    atualizarInterface();
+</script>
+</body>
+</html>
